@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My JARVIS</title>
+
+<style>
+body {
+  background: #020b18;
+  color: #00d9ff;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+h1 {
+  font-size: 38px;
+  text-shadow: 0 0 15px #00d9ff;
+}
+
+.circle {
+  width: 180px;
+  height: 180px;
+  border: 4px solid #00d9ff;
+  border-radius: 50%;
+  margin: 40px auto;
+  box-shadow: 0 0 30px #00d9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+button {
+  background: #003c60;
+  color: white;
+  border: 2px solid #00d9ff;
+  padding: 15px 25px;
+  border-radius: 25px;
+  font-size: 17px;
+  margin: 8px;
+}
+
+#message {
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S</h1>
+<p>मेरा अपना AI Assistant</p>
+
+<div class="circle">JARVIS AI</div>
+
+<button onclick="startJarvis()">
+START JARVIS
+</button>
+
+<br>
+
+<button onclick="listenJarvis()">
+🎤 JARVIS SE BAAT KAREIN
+</button>
+
+<p id="message">SYSTEM OFFLINE</p>
+
+<script>
+
+function speak(text) {
+  let voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "hi-IN";
+  voice.rate = 0.9;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(voice);
+}
+
+function startJarvis() {
+  document.getElementById("message").innerText =
+  "JARVIS ONLINE";
+
+  speak("नमस्ते सर! जार्विस आपकी सेवा में हाजिर है।");
+}
+
+function listenJarvis() {
+
+  const Recognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    speak("सर, आवाज पहचानने की सुविधा उपलब्ध नहीं है।");
+    return;
+  }
+
+  let recognition = new Recognition();
+
+  recognition.lang = "hi-IN";
+  recognition.continuous = false;
+
+  document.getElementById("message").innerText =
+  "मैं सुन रहा हूँ सर...";
+
+  recognition.onresult = function(event) {
+
+    let command = event.results[0][0].transcript;
+
+    document.getElementById("message").innerText =
+    "आपने कहा: " + command;
+
+    if (command.includes("नमस्ते")) {
+      speak("नमस्ते सर! आप कैसे हैं?");
+    }
+
+    else if (command.includes("नाम")) {
+      speak("मेरा नाम जार्विस है।");
+    }
+
+    else if (command.includes("समय")) {
+      let time = new Date().toLocaleTimeString("hi-IN");
+      speak("अभी समय है " + time);
+    }
+
+    else if (command.includes("कैसे हो")) {
+      speak("मैं बिल्कुल ठीक हूँ सर।");
+    }
+
+    else {
+      speak("माफ कीजिए सर, मैं यह कमांड नहीं समझ पाया।");
+    }
+  };
+
+  recognition.onerror = function(event) {
+    document.getElementById("message").innerText =
+    "समस्या: " + event.error;
+  };
+
+  recognition.start();
+}
+
+</script>
+</body>
+</html>
